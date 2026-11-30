@@ -1,5 +1,5 @@
 ---
-date: '2026-11-29T00:00:00Z'
+date: '2026-11-30T00:00:00Z'
 draft: false
 title: 'Site Reliability Engineering: Engenharia de release no Google'
 translationKey: sre_chapter_08_release_engineering
@@ -75,11 +75,11 @@ E, mais importante, a engenharia de release precisa ser pensada **desde o começ
 
 Quando leio sobre engenharia de release, volto direto ao módulo **Puppet** que escrevi na **Soluti**. O sistema de emissão de certificados digitais era escrito em **PHP** e rodava no **Apache**. As versões ficavam versionadas no **Git** (GitLab), e eu desenvolvi um módulo Puppet que buscava os arquivos da aplicação pelo número da versão, comparava as diferenças com o que estava no servidor e substituía só o que mudou.
 
-O módulo também codificava os passos de cada atualização: reiniciar o serviço, aplicar ajustes de configuração. Ou seja, o *o quê* (versão a distribuir) e o *como* (o que fazer depois de distribuir) viraram código — e qualquer servidor passou a ser provisionado do mesmo jeito.
+O módulo também codificava os passos de cada atualização: reiniciar o serviço, aplicar ajustes de configuração. Ou seja, o *o quê* (versão a distribuir) e o *como* (o que fazer depois de distribuir) viraram código — e qualquer servidor passou a ser provisionado do mesmo jeito. Era, na essência, o mesmo desenho que o capítulo propõe, só que na escala de uma operação pequena.
 
-Mas, sendo honesto, isso era uma fração do que o capítulo descreve. Eu tinha **reproducibilidade na prática** (a mesma versão do Git gerava o mesmo ambiente), mas sem o rigor hermético do Google, sem canário em etapas e sem o controle de políticas que o Rapid e o MPM oferecem. O rollout era "aplica e reza", não um rollout com Sisyphus ajustado ao perfil de risco.
+O capítulo descreve a disciplina na escala do Google, com Rapid, MPM e Sisyphus — ferramentas que nasceram da necessidade de operar em outra magnitude. A gente não era o Google, e nem precisava ser: o princípio era o mesmo, adaptado às ferramentas e ao tamanho do que tínhamos. O que eu tinha de concreto era a **reproducibilidade na prática** — a mesma versão no Git gerava o mesmo ambiente — e a certeza de que o caminho do código à produção não dependia mais de memória humana. Canário em etapas e controle fino de políticas são camadas que se adicionam conforme a escala pede; o essencial — versionar, repetir e tratar release como código — já estava ali.
 
-O que ficou foi a semente da ideia certa: **release é um processo de engenharia, e não um passo manual**. A entrega saiu de dias para minutos porque o caminho do código à produção deixou de depender de uma pessoa seguindo um roteiro mental.
+O resultado foi concreto: a entrega saiu de dias para minutos. Não porque tínhamos o pipeline do Google, mas porque **release deixou de ser um passo manual** — virou um caminho repetível, igual para qualquer servidor.
 
 **Aprendi o essencial na prática: sem processo, "funciona na minha máquina" vira o plano de deploy.**
 

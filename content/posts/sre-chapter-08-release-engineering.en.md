@@ -1,5 +1,5 @@
 ---
-date: '2026-11-29T00:00:00Z'
+date: '2026-11-30T00:00:00Z'
 draft: false
 title: 'Site Reliability Engineering: Release Engineering at Google'
 translationKey: sre_chapter_08_release_engineering
@@ -75,11 +75,11 @@ And, more importantly, release engineering needs to be considered **from the beg
 
 When I read about release engineering, I go straight back to the **Puppet** module I wrote at **Soluti**. The digital certificate issuance system was written in **PHP** and ran on **Apache**. Versions were kept in **Git** (GitLab), and I developed a Puppet module that fetched the application files by version number, compared the differences against what was on the server, and replaced only what changed.
 
-The module also codified the steps of every update: restart the service, apply configuration changes. In other words, the *what* (which version to distribute) and the *how* (what to do after distributing) became code — and any server could be provisioned the same way.
+The module also codified the steps of every update: restart the service, apply configuration changes. In other words, the *what* (which version to distribute) and the *how* (what to do after distributing) became code — and any server could be provisioned the same way. It was, in essence, the same design the chapter proposes, just at the scale of a small operation.
 
-But, honestly, that was a fraction of what the chapter describes. I had **practical reproducibility** (the same Git version produced the same environment), but without Google's hermetic rigor, without staged canarying, and without the policy controls Rapid and MPM provide. The rollout was "apply and pray," not a Sisyphus rollout tuned to the risk profile.
+The chapter describes the discipline at Google's scale, with Rapid, MPM, and Sisyphus — tools born out of the need to operate at a different magnitude. We weren't Google, and we didn't need to be: the principle was the same, adapted to the tools and the size of what we had. What I actually had was **practical reproducibility** — the same Git version produced the same environment — and the certainty that the path from code to production no longer depended on human memory. Staged canarying and fine-grained policy controls are layers you add as scale demands; the essentials — versioning, repeatability, and treating release as code — were already there.
 
-What stuck was the seed of the right idea: **release is an engineering process, not a manual step**. Delivery went from days to minutes because the path from code to production stopped depending on a person following a mental script.
+The result was concrete: delivery went from days to minutes. Not because we had Google's pipeline, but because **release stopped being a manual step** — it became a repeatable path, the same for any server.
 
 **I learned the essentials the hard way: without process, "it works on my machine" becomes the deploy plan.**
 

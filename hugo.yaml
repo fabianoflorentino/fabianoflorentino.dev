@@ -148,11 +148,11 @@ languages:
       about:
         title: "Yes, it's me!"
         content: |-
-          I'm a technology professional with **14 years of experience**, working in mission-critical environments at the intersection of **Site Reliability Engineering (SRE)**, **Software Engineering**, and **DevOps**.
+          I'm an **SRE & DevOps** practitioner with a strong **Software Engineering** foundation, with **14 years** working in mission-critical environments. I see reliability, availability, and continuous delivery as a single engineering problem — and that intersection is where I work.
 
-          My journey began with **10 years** dedicated to **Linux and Windows** systems administration, infrastructure, container orchestration, process automation, monitoring, and observability. During that time, I developed a solid understanding of availability, resilience, scalability, and the reliability of distributed systems.
+          My first **10 years** were **SRE and DevOps in practice**: Linux and Windows systems administration, infrastructure, container orchestration, automation, monitoring, and observability. That's where I built a deep understanding of availability, resilience, and reliability in distributed systems.
 
-          Over the last **4 years**, I have been moving toward **Software Engineering**, building backend applications and APIs with **Ruby on Rails**, **Python**, and, more recently, **Go (Golang)**.
+          That operational experience became the foundation for my work as a **Software Engineer** over the last **4 years** — applying SRE principles directly in code with **Go (Golang)**, **Ruby on Rails**, and **Python**.
 
           I currently work on backend solutions for a large-scale services and automation platform, enabling customers to create, run, and manage automations involving technologies such as **Ansible Automation Platform (AAP)**, cloud providers, monitoring platforms, and observability tools.
 
@@ -462,11 +462,11 @@ params:
     title: "Sim sou eu!"
     image: /images/me-about.jpg
     content: |-
-      Sou profissional de tecnologia há **14 anos**, com experiência em ambientes de alta criticidade e atuação na interseção entre **Site Reliability Engineering (SRE)**, **Engenharia de Software** e **DevOps**.
+      Sou um profissional de **SRE & DevOps** com uma forte base em **Engenharia de Software**, há **14 anos** atuando em ambientes de alta criticidade. Enxergo confiabilidade, disponibilidade e entrega contínua como um só problema de engenharia — e é nessa interseção que trabalho.
 
-      Minha trajetória começou com **10 anos** dedicados à administração de sistemas **Linux e Windows**, infraestrutura, orquestração de contêineres, automação de processos, monitoramento e observabilidade. Ao longo desse período, desenvolvi uma visão sólida sobre disponibilidade, resiliência, escalabilidade e confiabilidade de sistemas distribuídos.
+      Meus primeiros **10 anos** foram a base de **SRE e DevOps na prática**: administração de sistemas **Linux e Windows**, infraestrutura, orquestração de contêineres, automação, monitoramento e observabilidade. Foi ali que desenvolvi a visão de disponibilidade, resiliência e confiabilidade de sistemas distribuídos.
 
-      Nos últimos **4 anos**, venho direcionando minha atuação para **Engenharia de Software**, desenvolvendo aplicações e APIs backend utilizando **Ruby on Rails**, **Python** e, mais recentemente, **Go (Golang)**.
+      Essa experiência operacional virou o alicerce do meu trabalho como **Engenheiro de Software** nos últimos **4 anos** — aplicando princípios de SRE diretamente no código com **Go (Golang)**, **Ruby on Rails** e **Python**.
 
       Atualmente, trabalho no desenvolvimento de soluções backend para uma plataforma de serviços e automação em larga escala, habilitando clientes a criar, executar e gerenciar automações envolvendo tecnologias como **Ansible Automation Platform (AAP)**, provedores de nuvem, plataformas de monitoramento e ferramentas de observabilidade.
 

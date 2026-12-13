@@ -67,7 +67,7 @@ At a large client, I built a **Zabbix + Grafana** dashboard in containers to giv
 
 That's a silent pager earned the hard way: the more you see early and fix at the source, the less the notification ever needs to fire. The chapter gives me a name and a structure for something I was doing by intuition.
 
-But the other half — the alert itself — I always treated more simply. My alerts were **thresholds over resources** (CPU, memory, disk), closer to "cause" than to "symptom". There was no per-service aggregation, no deliberate minimum duration, and no formal routing between page and ticket. The alerting engineering the chapter describes is, for me, a road still under construction — which is why **srectl** serves as a lab to practice threshold calibration without bothering anyone for real.
+But the other half — the alert itself — I always treated more simply. My alerts were **thresholds over resources** (CPU, memory, disk), closer to "cause" than to "symptom". There was no per-service aggregation, no deliberate minimum duration, and no formal routing between page and ticket. The alerting engineering the chapter describes is, for me, a road still under construction — which is why I keep developing tools to practice threshold calibration and keep the concept clear, without bothering anyone for real.
 
 **I already knew how to act before the alert; the chapter teaches me to make the alert worth it when it does need to exist.**
 

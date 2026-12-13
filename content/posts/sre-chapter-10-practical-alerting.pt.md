@@ -67,7 +67,7 @@ Em um cliente de grande porte, montei um dashboard de **Zabbix + Grafana** em co
 
 Isso é o pager em silêncio conquistado na marra: quanto mais a gente enxerga cedo e corrige na origem, menos a notificação precisa disparar. O capítulo me dá nome e estrutura para algo que eu fazia por intuição.
 
-Mas a outra metade — o alerta em si — eu sempre tratei de forma mais simples. Meus alertas eram de **limiar sobre recurso** (CPU, memória, disco), mais perto de "causa" do que de "sintoma". Não havia agregação por serviço, duração mínima deliberada nem roteamento formal entre page e ticket. A engenharia de alerta que o capítulo descreve é, para mim, caminho em construção — e é por isso que o **srectl** serve de laboratório para treinar a calibração de limiares sem incomodar ninguém de verdade.
+Mas a outra metade — o alerta em si — eu sempre tratei de forma mais simples. Meus alertas eram de **limiar sobre recurso** (CPU, memória, disco), mais perto de "causa" do que de "sintoma". Não havia agregação por serviço, duração mínima deliberada nem roteamento formal entre page e ticket. A engenharia de alerta que o capítulo descreve é, para mim, caminho em construção — e é por isso que venho desenvolvendo ferramentas para praticar a calibração de limiares e manter claro o conceito, sem incomodar ninguém de verdade.
 
 **Eu já sabia agir antes do alerta; o capítulo me ensina a fazer o alerta valer a pena quando ele precisa existir.**
 

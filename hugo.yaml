@@ -227,9 +227,9 @@ languages:
               - name: "Site Reliability Engineer"
                 date: "December 2018 – July 2023 · Hortolândia, São Paulo, Brazil"
                 content: |-
-                  **SRE leadership in a stabilization project:** Led a 7-person cross-functional task force — operations, networking, DBA, application, and account — to restore stability to a healthcare platform serving about **13 million beneficiaries**, under HIPAA and budget constraints.
+                  **SRE in a stabilization project:** Participated in a cross-functional investigation — operations, networking, DBA, application, and account — to restore stability to a healthcare platform serving about **13 million beneficiaries**, under HIPAA and budget constraints.
 
-                  **Root cause and permanent fixes:** Investigated the source of the incidents and eliminated three issues: a legacy process with a memory leak, TCP keepalive configured on the load balancer, and leftover development code that called a non-existent local service, causing **2.4 s** timeouts.
+                  **Root cause and permanent fixes:** The monitoring we deployed surfaced the source of the incidents, and the team eliminated three issues: a legacy process with a memory leak, TCP keepalive configured on the load balancer, and leftover development code that called a non-existent local service, causing **2.4 s** timeouts.
 
                   **Reliability results:** Reduced error rate from **43.6% to 0.2%** and increased transaction success from **55.45% to 99.5%**, with **2,900 calls per minute** and **181 ms** average response time.
 
@@ -544,9 +544,9 @@ params:
           - name: "Site Reliability Engineer"
             date: "Dezembro de 2018 – Julho de 2023 · Hortolândia, SP"
             content: |-
-              **Liderança SRE em projeto de estabilização:** Liderei uma força-tarefa de 7 pessoas — operações, redes, DBA, aplicação e account — para restaurar a estabilidade de uma plataforma de saúde com cerca de **13 milhões de beneficiários**, sob restrições de HIPAA e orçamento.
+              **SRE em projeto de estabilização:** Participei de uma investigação multidisciplinar — operações, redes, DBA, aplicação e account — para restaurar a estabilidade de uma plataforma de saúde com cerca de **13 milhões de beneficiários**, sob restrições de HIPAA e orçamento.
 
-              **Causa raiz e correções definitivas:** Investiguei a origem dos incidentes e eliminei três problemas: um processo legado com vazamento de memória, keepalive TCP configurado no balanceador e código residual de desenvolvimento que chamava um serviço local inexistente, gerando timeouts de **2,4 s**.
+              **Causa raiz e correções definitivas:** O monitoramento que implantamos revelou a origem dos incidentes, e o time eliminou três problemas: um processo legado com vazamento de memória, keepalive TCP configurado no balanceador e código residual de desenvolvimento que chamava um serviço local inexistente, gerando timeouts de **2,4 s**.
 
               **Resultados de confiabilidade:** Taxa de erro reduzida de **43,6% para 0,2%** e sucesso transacional elevado de **55,45% para 99,5%**, com **2,9 mil chamadas por minuto** e **181 ms** de resposta média.
 

@@ -6,9 +6,6 @@ translationKey: sre_chapter_11_being_on_call
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-11.png
-translation:
-  url: /en/posts/sre-chapter-11-being-on-call/
-  text: English version
 ---
 
 Este é o décimo primeiro post da série sobre o livro [_Site Reliability Engineering: How Google Runs Production Systems_](https://sre.google/sre-book/table-of-contents/). O [capítulo 11](https://sre.google/sre-book/being-on-call/) é sobre o **lado humano do pager**: estar de plantão. Se o capítulo 10 ensinou a calibrar o alerta, este trata de quem o atende — e de como organizar o plantão sem queimar a equipe.

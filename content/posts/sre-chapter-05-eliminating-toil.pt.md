@@ -6,9 +6,6 @@ translationKey: sre_chapter_05_eliminating_toil
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-05.png
-translation:
-  url: /en/posts/sre-chapter-05-eliminating-toil/
-  text: English version
 ---
 
 Este é o quinto post da série sobre o livro [_Site Reliability Engineering: How Google Runs Production Systems_](https://sre.google/sre-book/table-of-contents/). Depois de falar de SLOs, o livro olha para o trabalho que consome o tempo do SRE. O [capítulo 5](https://sre.google/sre-book/eliminating-toil/) abre com uma frase de Carla Geisser que vale o post inteiro: **"Se um operador humano precisa tocar seu sistema durante a operação normal, você tem um bug. A definição de normal muda conforme o sistema cresce."**

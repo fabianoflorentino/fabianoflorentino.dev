@@ -1,0 +1,20 @@
+hello:
+  other: "Hola"
+blog:
+  other: "Blog"
+about:
+  other: "Sobre"
+contact:
+  other: "Contacto"
+home:
+  other: "Inicio"
+project_eyebrow:
+  other: "Código abierto"
+project_demo:
+  other: "Sitio"
+project_code:
+  other: "Código"
+back_to_top:
+  other: "Volver arriba"
+filter_by_tag:
+  other: "Filtrar por etiqueta"

@@ -144,7 +144,11 @@ languages:
         subtitle: ""
         content: "I'm Inácio's dad, and I have the privilege of being Jullyana's husband!—yes, that's two 'l's and a 'y' :)"
         button:
+          enable: false
           name: "Resume"
+          url: "/en/resume/"
+          download: false
+          newPage: false
       about:
         title: "Yes, it's me!"
         content: |-
@@ -361,6 +365,348 @@ languages:
       footer:
         recentPosts:
           title: "Recent Posts"
+  es:
+    languageName: "Español"
+    languageCode: "es"
+    weight: 3
+    menus:
+      main:
+        - identifier: blog
+          name: Blog
+          title: Blog posts
+          pageRef: /posts
+          weight: 1
+    params:
+      description: "Ingeniero de Software Backend enfocado en Go, sistemas distribuidos, observabilidad y SRE."
+      navbar:
+        searchPlaceholder: "Buscar"
+      projects:
+        title: "Proyectos"
+        heading: "Proyectos open source"
+        subtitle: "Herramientas que construí para observabilidad, medios, mercados e infraestructura — todas de código abierto."
+        items:
+          - title: "fraudctl"
+            kicker: "Backend · Búsqueda vectorial"
+            tagline: "Detección de fraude por búsqueda vectorial en Go puro — 3M de vectores, p99 de 1,16 ms, cero errores y 19º de 322 en Rinha de Backend 2026."
+            icon: "/images/projects/icons/fraudctl.svg"
+            accent: "#ff8098"
+            demo: "https://fraudctl.fabianoflorentino.dev"
+            repo: "https://github.com/fabianoflorentino/fraudctl"
+            stack:
+              - "Go"
+              - "KD-tree"
+              - "AVX2"
+              - "Docker"
+          - title: "golang-agent-skills"
+            kicker: "Herramientas para devs · Go"
+            tagline: "Guía de campo versionada con 58 skills para que agentes de IA escriban, revisen y depuren Go idiomático — de arquitectura y concurrencia a seguridad y rendimiento."
+            icon: "/images/projects/icons/golang-agent-skills.svg"
+            accent: "#6bffd6"
+            demo: "https://golang-agent-skills.fabianoflorentino.dev"
+            repo: "https://github.com/fabianoflorentino/golang-agent-skills"
+            stack:
+              - "Go"
+              - "Agent Skills"
+              - "Markdown"
+              - "Claude Code"
+          - title: "vidctl"
+            kicker: "Escritorio · Video"
+            tagline: "Compresor de video 100% offline con H.265, aceleración por GPU, corte en partes y extracción de audio."
+            icon: "/images/projects/icons/vidctl.svg"
+            accent: "#38bdf8"
+            demo: "https://vidctl.fabianoflorentino.dev"
+            repo: "https://github.com/fabianoflorentino/vidctl"
+            stack:
+              - "Go"
+              - "Wails"
+              - "Svelte"
+              - "ffmpeg"
+          - title: "stracectl"
+            kicker: "Observabilidad · Go"
+            tagline: "Un strace moderno con TUI en tiempo real y modo sidecar para Kubernetes."
+            icon: "/images/projects/icons/stracectl.svg"
+            accent: "#31c9ff"
+            demo: "https://stracectl.fabianoflorentino.dev"
+            repo: "https://github.com/fabianoflorentino/stracectl"
+            stack:
+              - "Go"
+              - "Bubble Tea"
+              - "eBPF"
+              - "Kubernetes"
+          - title: "stckcraw"
+            kicker: "Datos de mercado · B3"
+            tagline: "Top 10 de altas y bajas de la B3 por tipo de activo, con gráficos diarios actualizados cada 30 minutos."
+            icon: "/images/projects/icons/stckcraw.svg"
+            accent: "#f5b84b"
+            demo: "https://stckcraw.fabianoflorentino.dev"
+            repo: "https://github.com/fabianoflorentino/stckcraw"
+            stack:
+              - "Go"
+              - "GitHub Actions"
+              - "brapi.dev"
+              - "Yahoo Finance"
+          - title: "certificate-validate"
+            kicker: "Seguridad · TLS"
+            tagline: "Monitoreo de certificados TLS vía CLI, API y Kubernetes, con OCSP/CRL, métricas Prometheus y alertas."
+            icon: "/images/projects/icons/certificate-validate.svg"
+            accent: "#a78bfa"
+            demo: "https://certificate-validate.fabianoflorentino.dev"
+            repo: "https://github.com/fabianoflorentino/certificate-validate"
+            stack:
+              - "Go"
+              - "Prometheus"
+              - "Kubernetes"
+              - "OCSP/CRL"
+          - title: "seraph"
+            kicker: "Panel de estado · Go"
+            tagline: "Panel de estado independiente y sin anuncios, alimentado por páginas de estado oficiales y sondas HTTP — sin cuenta, servidor ni base de datos."
+            icon: "/images/projects/icons/seraph.svg"
+            accent: "#34d399"
+            demo: "https://seraph.fabianoflorentino.dev"
+            repo: "https://github.com/fabianoflorentino/seraph"
+            stack:
+              - "Go"
+              - "Cloudflare Worker"
+              - "GitHub Pages"
+              - "PWA"
+          - title: "srectl"
+            kicker: "SRE · Kubernetes"
+            tagline: "Entorno local de entrenamiento en SRE, DevOps y Platform Engineering sobre kind — GitOps con Argo CD, stack LGTM, seguridad y drills de caos desde un único CLI."
+            icon: "/images/projects/icons/srectl.svg"
+            accent: "#3b82f6"
+            demo: "https://srectl.fabianoflorentino.dev"
+            repo: "https://github.com/fabianoflorentino/srectl"
+            stack:
+              - "Go"
+              - "Kubernetes"
+              - "Argo CD"
+              - "LGTM"
+      hero:
+        intro: "¡Hola Mundo!"
+        subtitle: ""
+        content: "¡Soy el papá de Inácio y tengo el privilegio de ser el esposo de Jullyana! — sí, con dos 'l' y una 'y' :)"
+        button:
+          enable: false
+          name: "Currículum"
+          url: "/es/resume/"
+          download: false
+          newPage: false
+      about:
+        title: "¡Sí, soy yo!"
+        content: |-
+          Soy un profesional de **SRE & DevOps** con una sólida base en **Ingeniería de Software**, con **14 años** trabajando en entornos de misión crítica. Veo la confiabilidad, la disponibilidad y la entrega continua como un único problema de ingeniería — y es en esa intersección donde trabajo.
+
+          Mis primeros **10 años** fueron de **SRE y DevOps en la práctica**: administración de sistemas **Linux y Windows**, infraestructura, orquestación de contenedores, automatización, monitoreo y observabilidad. Ahí construí una comprensión profunda de la disponibilidad, la resiliencia y la confiabilidad en sistemas distribuidos.
+
+          Esa experiencia operativa se convirtió en la base de mi trabajo como **Ingeniero de Software** en los últimos **4 años** — aplicando principios de SRE directamente en el código con **Go (Golang)**, **Ruby on Rails** y **Python**.
+
+          Actualmente trabajo en soluciones backend para una plataforma de servicios y automatización a gran escala, permitiendo a los clientes crear, ejecutar y gestionar automatizaciones que involucran tecnologías como **Ansible Automation Platform (AAP)**, proveedores de nube, plataformas de monitoreo y herramientas de observabilidad.
+
+          Mi trabajo combina ingeniería de software y excelencia operativa, aplicando prácticas como **TDD**, **SOLID**, **Clean Code**, arquitectura de software y principios de **SRE y DevOps**. Tengo especial interés en la automatización de operaciones, la reducción de toil, la observabilidad, la gestión de incidentes y la mejora continua de la confiabilidad de los servicios.
+
+          Creo que SRE va más allá de mantener los sistemas disponibles. Se trata de aplicar principios de ingeniería de software a los desafíos operativos, construyendo sistemas resilientes, escalables y sostenibles, mientras equilibramos confiabilidad, velocidad de entrega y eficiencia operativa.
+
+          Mi objetivo es contribuir a la evolución de plataformas y servicios críticos, acercando el desarrollo y las operaciones mediante la automatización, la ingeniería de confiabilidad y soluciones orientadas a resultados.
+
+          La colaboración, la simplicidad, el aprendizaje continuo y el foco en el impacto son los pilares que guían mi forma de trabajar.
+        skills:
+          title: "Conocimientos:"
+          items:
+            - title: "Ingeniería Backend"
+              items:
+                - "Go"
+                - "Ruby on Rails"
+                - "Python"
+                - "APIs REST"
+                - "gRPC"
+                - "OpenAPI"
+            - title: "Arquitectura y Diseño"
+              items:
+                - "Sistemas distribuidos"
+                - "Arquitectura hexagonal"
+                - "SOLID"
+                - "Clean Code"
+                - "Diseño orientado a eventos"
+            - title: "SRE y Observabilidad"
+              items:
+                - "Confiabilidad"
+                - "Monitoreo"
+                - "Alta disponibilidad"
+                - "Rendimiento"
+                - "Prometheus"
+                - "Grafana"
+                - "OpenTelemetry"
+            - title: "Datos y Mensajería"
+              items:
+                - "PostgreSQL"
+                - "Redis"
+                - "Kafka"
+                - "RabbitMQ"
+            - title: "Infraestructura y Automatización"
+              items:
+                - "Linux"
+                - "Kubernetes"
+                - "Docker"
+                - "Terraform"
+                - "Ansible"
+                - "CI/CD"
+                - "DevOps"
+      experience:
+        title: "Experiencia"
+        items:
+          - company: "Kyndryl"
+            companyUrl: "https://www.kyndryl.com/"
+            jobs:
+              - name: "Ingeniero de Software"
+                date: "Julio de 2023 – Actualidad · Hortolândia, São Paulo, Brasil"
+                content: |-
+                  **Backend en Go a escala:** Desarrollo de servicios backend en Go para plataformas de automatización y operaciones críticas, con concurrencia, arquitectura hexagonal, contratos claros y foco en confiabilidad y previsibilidad en producción.
+
+                  **Plataforma de automatización:** Contribuí a una plataforma con aproximadamente **200 millones de ejecuciones automatizadas por mes**, **60.000 automatizaciones y flujos de trabajo** y **16 millones de eventos operativos gestionados por mes**.
+
+                  **Impacto medible:** Contribuí a mejoras que lograron **hasta un 30% de reducción del impacto operativo** y **hasta un 35% de mejora de la productividad**, con decisiones basadas en datos y pensamiento operativo de punta a punta.
+
+                  **SRE y DevOps:** Una base en SRE y DevOps complementa el trabajo de ingeniería, permitiendo la responsabilidad de punta a punta, del código a producción, en sistemas distribuidos, observables y evolutivos.
+          - company: "IBM"
+            companyUrl: "https://www.ibm.com/"
+            jobs:
+              - name: "Site Reliability Engineer"
+                date: "Diciembre de 2018 – Julio de 2023 · Hortolândia, São Paulo, Brasil"
+                content: |-
+                  **SRE en un proyecto de estabilización:** Participé en una investigación multidisciplinaria — operaciones, redes, DBA, aplicación y cuenta — para restaurar la estabilidad de una plataforma de salud que atiende a unos **13 millones de beneficiarios**, bajo restricciones de HIPAA y presupuesto.
+
+                  **Causa raíz y correcciones definitivas:** El monitoreo que implementamos reveló el origen de los incidentes, y el equipo eliminó tres problemas: un proceso heredado con fuga de memoria, keepalive TCP configurado en el balanceador y código de desarrollo residual que llamaba a un servicio local inexistente, causando timeouts de **2,4 s**.
+
+                  **Resultados de confiabilidad:** Redujimos la tasa de error de **43,6% a 0,2%** y aumentamos el éxito transaccional de **55,45% a 99,5%**, con **2.900 llamadas por minuto** y **181 ms** de tiempo de respuesta promedio.
+
+                  **Observabilidad:** Lideré la PoC y el despliegue de AppDynamics, apoyé la instrumentación del entorno de UAT y ayudé a crear un dashboard de SRE para monitoreo proactivo, reduciendo la revisión manual de logs.
+
+                  **Monitoreo proactivo:** Construí un dashboard Zabbix/Grafana en contenedores para entornos AIX, Linux y Windows, ampliando la cobertura a Oracle, SQL Server, DB2 y la expiración de certificados digitales.
+          - company: "2Com Consulting"
+            companyUrl: "https://2comconsulting.com.br/"
+            jobs:
+              - name: "Analista de Monitoreo Especialista"
+                date: "Junio de 2018 – Diciembre de 2018 · Goiânia, Goiás, Brasil"
+                content: |-
+                  **Automatización del monitoreo:** Desarrollé roles y playbooks de Ansible para desplegar el sistema de monitoreo OMD en escenarios Linux/Oracle y Windows/SQL Server, reduciendo el tiempo de entrega de **días a 30–40 minutos**.
+
+                  **Resultados operativos:** Migré scripts de Shell a roles de Ansible versionados en GitLab; reduje la cola de tickets en **más del 60%** y **eliminé el backlog de entrega** del monitoreo.
+
+                  **Decisión técnica y equipos:** Evalué Puppet mediante una PoC y lo descarté porque requería un agente, infraestructura dedicada y conectividad estable; con Ansible, estandaricé el proceso y entrené a los equipos en DevOps y automatización.
+          - company: "Soluti Certificação Digital"
+            companyUrl: "https://www.soluti.com.br/"
+            jobs:
+              - name: "Analista de Infraestructura de TI"
+                date: "Diciembre de 2014 – Febrero de 2018 · Goiânia, Goiás, Brasil"
+                content: |-
+                  **Gestión de configuración a escala:** Desarrollé módulos de Puppet versionados en GitLab para un entorno que creció de **20 a 150 servidores**, cubriendo conformidad ITI/ICP-Brasil, seguridad y hardening.
+
+                  **Automatización de releases:** Automatizé la distribución y actualización de un sistema PHP/Apache, incluyendo verificación de diferencias, configuración del servidor y reinicio de servicios.
+
+                  **Monitoreo y capacidad:** Implementé Zabbix con un módulo de Puppet para métricas de CPU, memoria y disco, apoyando la planificación de capacidad y la respuesta a incidentes.
+
+                  **Disponibilidad de infraestructura:** Implementé un clúster VMware vCenter con Windows Server Storage para casi **200 servicios y servidores virtualizados**, mejorando disponibilidad, resiliencia y uso de recursos.
+
+                  **Cultura DevOps:** Acerqué datacenter y desarrollo, reduciendo pasos manuales, errores de entrega y tiempo de aprovisionamiento.
+          - company: "Brasil Telecom"
+            companyUrl: "https://pt.wikipedia.org/wiki/Brasil_Telecom"
+            jobs:
+              - name: "Analista de Tecnología"
+                date: "Julio de 2014 – Noviembre de 2014 · Goiânia, Goiás, Brasil"
+                content: |-
+                  **Soporte técnico:** Brindé soporte local y remoto a usuarios y estaciones de trabajo Windows, incluyendo análisis y resolución de incidentes.
+
+                  **Sistemas e imágenes:** Validé y desplegué sistemas internos, y creé y distribuí imágenes de Windows.
+          - company: "Sonda IT"
+            companyUrl: "https://www.sonda.com/"
+            jobs:
+              - name: "Analista de Soporte de TI"
+                date: "Noviembre de 2011 – Junio de 2014 · Goiânia, Goiás, Brasil"
+                content: |-
+                  **Soporte corporativo:** Brindé soporte técnico local y remoto al entorno corporativo y analicé incidentes de alto impacto en un call center.
+
+                  **WDS y automatización:** Administré Windows Deployment Services (WDS), automatizé instalaciones y analicé logs para despliegues de servicios.
+      education:
+        title: "Educación"
+        items:
+          - title: "Maestría en Administración de Empresas (MBA), Ingeniería de Software"
+            school:
+              name: "Faculdade Metropolitana"
+              url: "https://www.faculdademetropolitana.edu.br/"
+            date: "Julio de 2022 – Septiembre de 2023"
+            GPA:
+            content:
+            featuredLink:
+              enable: true
+              name: "Certificado"
+              url: "/files/certificates/mba-software-engineering-certificate.pdf"
+          - title: "Informática Forense y Peritaje Digital"
+            school:
+              name: "IPOG - Instituto de Posgrado y Educación Superior"
+              url: "https://ipog.edu.br/cursos/pos-graduacao"
+            date: "2015 - 2017"
+            GPA:
+            content:
+            featuredLink:
+              enable: true
+              name: "Tesis final"
+              url: "/files/certificates/tcc-ipog-computer-forensics.pdf"
+          - title: "Seguridad de Redes de Computadoras"
+            school:
+              name: "Facultad de Tecnología Senai de Desarrollo Gerencial - FATESG"
+              url: "https://senaigoias.com.br/faculdade-fatesg"
+            date: "2013 - 2015"
+            GPA:
+            content:
+            featuredLink:
+              enable: true
+              name: "Tesis final"
+              url: "/files/certificates/tcc-fatesg-computer-network-security.pdf"
+          - title: "Tecnólogo en Redes de Computadoras"
+            school:
+              name: "Facultad de Tecnología Senai de Desarrollo Gerencial - FATESG"
+              url: "https://senaigoias.com.br/faculdade-fatesg"
+            date: "2008 - 2011"
+            GPA:
+            content:
+            featuredLink:
+              enable: true
+              name: "Tesis final"
+              url: "/files/certificates/tcc-fatesg-computer-networking.pdf"
+      achievements:
+        title: "Credenciales"
+        items:
+          - title: Accredible
+            content: |
+              Cursos, entrenamientos y badges
+            url: https://www.credential.net/profile/fabianoflorentino/wallet
+            image: /images/accredible-logo.svg
+          - title: Credly
+            content: |
+              Cursos, entrenamientos y badges
+            url: https://www.credly.com/users/fabiano-florentino.2344b637/badges?sort=-state_updated_at&page=1#credly
+            image: /images/credly-logo.svg
+      contact:
+        title: "Contacto"
+        btnName: "Enviar Email"
+        formspree:
+          emailCaption: "Tu email"
+          messageCaption: "Mensaje"
+      singlePages:
+        readTime:
+          content: "min de lectura"
+      terms:
+        read: "Leer"
+        toc: "Tabla de contenidos"
+        tags: "Etiquetas"
+        social: "Redes"
+        copyright: "Todos los derechos reservados"
+        pageNotFound: "Página no encontrada"
+        emailText: "Mira este sitio"
+
+      footer:
+        recentPosts:
+          title: "Posts Recientes"
 
 outputs:
   home:
@@ -447,8 +793,8 @@ params:
     button:
       enable: false
       name: "Currículo"
-      url: "#"
-      download: true
+      url: "/resume/"
+      download: false
       newPage: false
     socialLinks:
       fontAwesomeIcons:

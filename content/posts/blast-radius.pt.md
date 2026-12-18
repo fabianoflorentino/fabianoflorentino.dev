@@ -6,9 +6,6 @@ translationKey: blast_radius
 tags: [post, sistemas-distribuidos, arquitetura, arquitetura-de-sistemas, confiabilidade, nuvem]
 mermaid: true
 image: /images/blast-radius.png
-translation:
-  url: /en/posts/blast-radius/
-  text: English version
 ---
 
 Se você trabalha com sistemas distribuídos, SRE ou cloud, já ouviu a pergunta:

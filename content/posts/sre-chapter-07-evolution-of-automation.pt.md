@@ -6,9 +6,6 @@ translationKey: sre_chapter_07_evolution_of_automation
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-07.png
-translation:
-  url: /en/posts/sre-chapter-07-evolution-of-automation/
-  text: English version
 ---
 
 Este é o sétimo post da série sobre o livro [_Site Reliability Engineering: How Google Runs Production Systems_](https://sre.google/sre-book/table-of-contents/). Depois de falar de toil e de monitoramento, o livro olha para a ferramenta que promete resolver os dois: automação. O [capítulo 7](https://sre.google/sre-book/automation-at-google/) começa com uma correção importante: **automação é multiplicador de força, não panaceia**.

@@ -6,9 +6,6 @@ translationKey: sre_chapter_09_simplicity
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-09.png
-translation:
-  url: /posts/sre-chapter-09-simplicity/
-  text: Versão em português
 ---
 
 This is the ninth post in the series on [_Site Reliability Engineering: How Google Runs Production Systems_](https://sre.google/sre-book/table-of-contents/). After covering release engineering, [Chapter 9](https://sre.google/sre-book/simplicity/) opens with a sentence that sums it all up: **the price of reliability is the pursuit of the utmost simplicity** (C.A.R. Hoare). It's the chapter that defends "boring" as a virtue.

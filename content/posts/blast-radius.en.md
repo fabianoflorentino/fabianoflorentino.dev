@@ -6,9 +6,6 @@ translationKey: blast_radius
 tags: [post, distributed-systems, architecture, system-design, reliability, cloud]
 mermaid: true
 image: /images/blast-radius.png
-translation:
-  url: /posts/blast-radius/
-  text: Versão em português
 ---
 
 If you work with distributed systems, SRE, or cloud, you've heard the question:

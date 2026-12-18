@@ -6,9 +6,6 @@ translationKey: sre_chapter_04_service_level_objectives
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-04.png
-translation:
-  url: /en/posts/sre-chapter-04-service-level-objectives/
-  text: English version
 ---
 
 Este é o quarto post da série sobre o livro [_Site Reliability Engineering: How Google Runs Production Systems_](https://sre.google/sre-book/table-of-contents/). Depois de apresentar o error budget no capítulo 3, o livro agora formaliza o vocabulário que sustenta tudo isso: **SLI, SLO e SLA** — como medir um serviço, que meta definir e o que acontece se a meta não for cumprida.

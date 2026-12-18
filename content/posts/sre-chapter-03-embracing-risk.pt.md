@@ -6,9 +6,6 @@ translationKey: sre_chapter_03_embracing_risk
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-03.png
-translation:
-  url: /en/posts/sre-chapter-03-embracing-risk/
-  text: English version
 ---
 
 Este é o terceiro post da série sobre o livro [_Site Reliability Engineering: How Google Runs Production Systems_](https://sre.google/sre-book/table-of-contents/). Depois de entender o ambiente de produção, o livro agora apresenta uma das ideias mais contraintuitivas — e mais importantes — do SRE: **por que 100% de disponibilidade é a meta errada**.

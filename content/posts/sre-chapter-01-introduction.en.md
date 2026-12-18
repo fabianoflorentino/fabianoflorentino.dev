@@ -6,9 +6,6 @@ translationKey: sre_chapter_01_introduction
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-01.png
-translation:
-  url: /posts/sre-chapter-01-introduction/
-  text: Versão em português
 ---
 
 This is the first post in a series where I'll walk through [_Site Reliability Engineering: How Google Runs Production Systems_](https://sre.google/sre-book/table-of-contents/), chapter by chapter, connecting its ideas to the day-to-day reality of running systems.

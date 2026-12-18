@@ -6,9 +6,6 @@ translationKey: sre_series_review_chapters_1_7
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-review.png
-translation:
-  url: /posts/sre-series-review-chapters-1-7/
-  text: Versão em português
 ---
 
 After seven chapters, it's worth looking back before moving on. This post is a pause between chapter 7 and chapter 8: an opportunity to revisit the path, connect the concepts, and understand what changed in my perception of Site Reliability Engineering.

@@ -8,9 +8,9 @@
 #   content_dir: diretório de conteúdo (default: content)
 #
 # Comportamento:
-# - Renomeia <KEY>.pt.md e <KEY>.en.md para <NOVO>.pt.md/.en.md (os que existirem).
+# - Renomeia <KEY>.pt.md, <KEY>.en.md e <KEY>.es.md para <NOVO>.pt.md/.en.md/.es.md (os que existirem).
 # - Adiciona `aliases: [/posts/KEY/]` no frontmatter (Hugo redireciona a URL antiga).
-# - Atualiza translationKey para NOVO quando era igual a KEY (mantém pares pt/en).
+# - Atualiza translationKey para NOVO quando era igual a KEY (mantém pares pt/en/es).
 #
 # Exit code: 0 se ok, 1 se houver erro (KEY inválida, arquivo ausente, colisão).
 
@@ -59,7 +59,7 @@ get_key() {
 
 # Primeiro passe: valida existência e colisões (nada é alterado ainda).
 FOUND=0
-for lang in pt en; do
+for lang in pt en es; do
   old="${POSTS_DIR}/${KEY}.${lang}.md"
   new="${POSTS_DIR}/${NEW}.${lang}.md"
   [ -f "$old" ] || continue
@@ -71,12 +71,12 @@ for lang in pt en; do
 done
 
 if [ "$FOUND" = 0 ]; then
-  echo "❌ Nenhum post '${KEY}.pt.md'/.en.md encontrado em '${POSTS_DIR}'." >&2
+  echo "❌ Nenhum post '${KEY}.pt.md'/.en.md/.es.md encontrado em '${POSTS_DIR}'." >&2
   exit 1
 fi
 
 # Segundo passe: aplica as alterações.
-for lang in pt en; do
+for lang in pt en es; do
   old="${POSTS_DIR}/${KEY}.${lang}.md"
   new="${POSTS_DIR}/${NEW}.${lang}.md"
   [ -f "$old" ] || continue

@@ -6,7 +6,7 @@
 #   content_dir: diretório de conteúdo (default: content)
 #
 # Regras:
-# - Par (.pt.md + .en.md com a mesma base): ambos DEVEM ter translationKey
+# - Par (mesma base em dois ou mais idiomas): TODOS devem ter translationKey
 #   com o MESMO valor (senão o Hugo não emparelha as traduções).
 # - Post sem par (apenas um idioma): aviso se translationKey ausente
 #   (recomendado para permitir tradução futura).
@@ -35,34 +35,49 @@ get_key() {
     | sed -E "s/^translationKey:[[:space:]]*//; s/^['\"]//; s/['\"]$//"
 }
 
-BASES="$(find "${CONTENT_DIR}" \( -name '*.pt.md' -o -name '*.en.md' \) -type f 2>/dev/null | sed -E 's/\.(pt|en)\.md$//' | sort -u)"
+BASES="$(find "${CONTENT_DIR}" \( -name '*.pt.md' -o -name '*.en.md' -o -name '*.es.md' \) -type f 2>/dev/null | sed -E 's/\.(pt|en|es)\.md$//' | sort -u)"
 
 if [ -z "$BASES" ]; then
-  echo "⚠️  Nenhum post .pt.md/.en.md encontrado em '${CONTENT_DIR}'."
+  echo "⚠️  Nenhum post .pt.md/.en.md/.es.md encontrado em '${CONTENT_DIR}'."
   exit 0
 fi
 
 for base in $BASES; do
-  pt="${base}.pt.md"
-  en="${base}.en.md"
-  has_pt=no
-  has_en=no
-  [ -f "$pt" ] && has_pt=yes
-  [ -f "$en" ] && has_en=yes
   rel="${base#${CONTENT_DIR}/}"
+  files=""
+  count=0
+  for lang in pt en es; do
+    f="${base}.${lang}.md"
+    if [ -f "$f" ]; then
+      files="${files}${f} "
+      count=$((count + 1))
+    fi
+  done
 
-  if [ "$has_pt" = yes ] && [ "$has_en" = yes ]; then
-    key_pt="$(get_key "$pt")"
-    key_en="$(get_key "$en")"
-    if [ -z "$key_pt" ] || [ -z "$key_en" ]; then
-      echo "  ❌ ${rel}: par sem translationKey (pt='${key_pt}', en='${key_en}')"
+  if [ "$count" -ge 2 ]; then
+    keys=""
+    mismatch=0
+    empty=0
+    for f in $files; do
+      key="$(get_key "$f")"
+      if [ -z "$key" ]; then
+        empty=1
+      fi
+      if [ -n "$keys" ] && [ "$keys" != "$key" ]; then
+        mismatch=1
+      fi
+      keys="$key"
+    done
+
+    if [ "$empty" -eq 1 ]; then
+      echo "  ❌ ${rel}: par sem translationKey em algum idioma"
       ERRORS=$((ERRORS + 1))
-    elif [ "$key_pt" != "$key_en" ]; then
-      echo "  ❌ ${rel}: translationKey divergente (pt='${key_pt}', en='${key_en}')"
+    elif [ "$mismatch" -eq 1 ]; then
+      echo "  ❌ ${rel}: translationKey divergente entre os idiomas"
       ERRORS=$((ERRORS + 1))
     fi
   else
-    file="$([ "$has_pt" = yes ] && echo "$pt" || echo "$en")"
+    file="$(echo "$files" | tr ' ' '\n' | sed '/^$/d' | head -n 1)"
     key="$(get_key "$file")"
     if [ -z "$key" ]; then
       echo "  ⚠️  ${rel}: apenas um idioma e sem translationKey"

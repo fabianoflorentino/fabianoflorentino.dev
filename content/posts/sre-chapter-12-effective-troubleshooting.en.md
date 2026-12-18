@@ -6,9 +6,6 @@ translationKey: sre_chapter_12_effective_troubleshooting
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-12.png
-translation:
-  url: /posts/sre-chapter-12-effective-troubleshooting/
-  text: Versão em português
 ---
 
 This is the twelfth post in the series on [_Site Reliability Engineering: How Google Runs Production Systems_](https://sre.google/sre-book/table-of-contents/). [Chapter 12](https://sre.google/sre-book/effective-troubleshooting/) is about the most underestimated skill in operations: **effective troubleshooting**. If Chapter 11 was about who answers the page, this one is about what happens once the investigation starts — and why method beats instinct.

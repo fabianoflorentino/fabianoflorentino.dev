@@ -5,7 +5,7 @@
 # ============================================================================
 
 .PHONY: help build up down restart logs shell clean rebuild status new-post \
-	new-draft new-post-pt new-post-en list-content build-prod generate check-deps info watch url \
+	new-draft new-post-pt new-post-en new-post-es list-content build-prod generate check-deps info watch url \
 	dev quick-start quick-stop logs-tail health prune \
 	clean-hugo regen check-images check-links check-frontmatter check-slugs rename-post
 
@@ -153,6 +153,24 @@ new-post-en: ## Cria um novo post em EN (uso: make new-post-en TITLE="..." [KEY=
 	file="content/posts/$${key}.en.md"; \
 	echo -e "$(BLUE)📝 Criando novo post (en): $${key}...$(NC)"; \
 	docker exec $(CONTAINER_NAME) hugo new "posts/$${key}.en.md"; \
+	if [ -f "$$file" ] && ! grep -q '^translationKey:' "$$file"; then \
+		sed -i "/^title:/a translationKey: $${key}" "$$file"; \
+	fi; \
+	echo -e "$(GREEN)✓ Post criado: $$file$(NC)"
+
+new-post-es: ## Cria um novo post em ES (uso: make new-post-es TITLE="..." [KEY="..."])
+	@if [ -z "$(TITLE)" ]; then \
+		echo -e "$(RED)❌ Erro: Informe o título do post$(NC)"; \
+		echo -e "$(YELLOW)Uso: make new-post-es TITLE=\"Mi Título\" [KEY=\"mi-clave\"]$(NC)"; \
+		exit 1; \
+	fi
+	@key="$(KEY)"; \
+	if [ -z "$$key" ]; then \
+		key=$$(echo "$(TITLE)" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$$//'); \
+	fi; \
+	file="content/posts/$${key}.es.md"; \
+	echo -e "$(BLUE)📝 Criando novo post (es): $${key}...$(NC)"; \
+	docker exec $(CONTAINER_NAME) hugo new "posts/$${key}.es.md"; \
 	if [ -f "$$file" ] && ! grep -q '^translationKey:' "$$file"; then \
 		sed -i "/^title:/a translationKey: $${key}" "$$file"; \
 	fi; \

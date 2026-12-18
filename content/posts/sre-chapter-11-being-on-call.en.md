@@ -6,9 +6,6 @@ translationKey: sre_chapter_11_being_on_call
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-11.png
-translation:
-  url: /posts/sre-chapter-11-being-on-call/
-  text: Versão em português
 ---
 
 This is the eleventh post in the series on [_Site Reliability Engineering: How Google Runs Production Systems_](https://sre.google/sre-book/table-of-contents/). [Chapter 11](https://sre.google/sre-book/being-on-call/) is about the **human side of the pager**: being on-call. If Chapter 10 taught how to calibrate the alert, this one is about who answers it — and how to organize on-call without burning out the team.

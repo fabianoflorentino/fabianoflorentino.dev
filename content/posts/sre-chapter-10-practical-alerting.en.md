@@ -6,9 +6,6 @@ translationKey: sre_chapter_10_practical_alerting
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-10.png
-translation:
-  url: /posts/sre-chapter-10-practical-alerting/
-  text: Versão em português
 ---
 
 This is the tenth post in the series on [_Site Reliability Engineering: How Google Runs Production Systems_](https://sre.google/sre-book/table-of-contents/). After covering simplicity, the book moves into Part III — the practices — and [Chapter 10](https://sre.google/sre-book/practical-alerting/) opens with a traditional SRE blessing: **may the queries flow, and the pager stay silent**.

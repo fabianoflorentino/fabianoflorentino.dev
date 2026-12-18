@@ -6,9 +6,6 @@ translationKey: sre_chapter_10_practical_alerting
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-10.png
-translation:
-  url: /en/posts/sre-chapter-10-practical-alerting/
-  text: English version
 ---
 
 Este é o décimo post da série sobre o livro [_Site Reliability Engineering: How Google Runs Production Systems_](https://sre.google/sre-book/table-of-contents/). Depois de falar de simplicidade, o livro entra na Parte III — as práticas — e o [capítulo 10](https://sre.google/sre-book/practical-alerting/) abre com uma bênção tradicional entre SREs: **que as queries fluam e o pager fique em silêncio** (_may the queries flow, and the pager stay silent_).

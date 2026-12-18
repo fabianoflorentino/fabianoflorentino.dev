@@ -6,9 +6,6 @@ translationKey: sre_chapter_09_simplicity
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-09.png
-translation:
-  url: /en/posts/sre-chapter-09-simplicity/
-  text: English version
 ---
 
 Este é o nono post da série sobre o livro [_Site Reliability Engineering: How Google Runs Production Systems_](https://sre.google/sre-book/table-of-contents/). Depois de falar de release, o [capítulo 9](https://sre.google/sre-book/simplicity/) abre com uma frase que resume tudo: **o preço da confiabilidade é a busca da máxima simplicidade** (C.A.R. Hoare). É o capítulo que defende o "chato" como virtude.

@@ -6,9 +6,6 @@ translationKey: sre_chapter_08_release_engineering
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-08.png
-translation:
-  url: /posts/sre-chapter-08-release-engineering/
-  text: Versão em português
 ---
 
 This is the eighth post in the series on [_Site Reliability Engineering: How Google Runs Production Systems_](https://sre.google/sre-book/table-of-contents/). In the previous chapter, we saw automation as a force multiplier. Now [Chapter 8](https://sre.google/sre-book/release-engineering/) applies that idea to putting software into production: **release engineering** is the discipline of building and delivering software in a repeatable way — without "unique snowflakes."

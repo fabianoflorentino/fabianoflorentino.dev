@@ -6,9 +6,6 @@ translationKey: sre_chapter_03_embracing_risk
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-03.png
-translation:
-  url: /posts/sre-chapter-03-embracing-risk/
-  text: Versão em português
 ---
 
 This is the third post in the series on [_Site Reliability Engineering: How Google Runs Production Systems_](https://sre.google/sre-book/table-of-contents/). After understanding the production environment, the book now introduces one of SRE's most counterintuitive — and most important — ideas: **why 100% availability is the wrong goal**.

@@ -6,9 +6,6 @@ translationKey: sre_chapter_12_effective_troubleshooting
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-12.png
-translation:
-  url: /en/posts/sre-chapter-12-effective-troubleshooting/
-  text: English version
 ---
 
 Este é o décimo segundo post da série sobre o livro [_Site Reliability Engineering: How Google Runs Production Systems_](https://sre.google/sre-book/table-of-contents/). O [capítulo 12](https://sre.google/sre-book/effective-troubleshooting/) é sobre a habilidade mais subestimada da operação: **troubleshooting eficaz**. Se o capítulo 11 falou de quem atende o chamado, este fala do que acontece quando a investigação começa — e por que método vence faro.

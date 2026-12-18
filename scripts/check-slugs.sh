@@ -8,7 +8,7 @@
 # Regras:
 # - Erro: base do filename ou translationKey com caracteres fora de
 #   [a-z0-9._-] (acentos, espaços, maiúsculas ou símbolos quebram URLs).
-# - Aviso: post sem a versão no outro idioma (.pt.md sem .en.md e vice-versa).
+# - Aviso: post sem a versão em algum idioma (.pt.md/.en.md/.es.md).
 #
 # Obs.: underscores são aceitos (posts legados os usam; renomear quebraria
 # URLs já publicadas). O padrão hífen é garantido pelos targets new-post-*.
@@ -48,10 +48,10 @@ check_name() {
   fi
 }
 
-FILES="$(find "${CONTENT_DIR}" \( -name '*.pt.md' -o -name '*.en.md' \) -type f 2>/dev/null)"
+FILES="$(find "${CONTENT_DIR}" \( -name '*.pt.md' -o -name '*.en.md' -o -name '*.es.md' \) -type f 2>/dev/null)"
 
 if [ -z "$FILES" ]; then
-  echo "⚠️  Nenhum post .pt.md/.en.md encontrado em '${CONTENT_DIR}'."
+  echo "⚠️  Nenhum post .pt.md/.en.md/.es.md encontrado em '${CONTENT_DIR}'."
   exit 0
 fi
 
@@ -59,16 +59,20 @@ TMPDIR="$(mktemp -d)"
 trap 'rm -rf "${TMPDIR}"' EXIT
 printf '%s\n' "$FILES" > "${TMPDIR}/files.txt"
 
-# Valida base + pares pt/en.
-sed -E 's/\.(pt|en)\.md$//' "${TMPDIR}/files.txt" | sort -u > "${TMPDIR}/bases.txt"
+# Valida base + pares pt/en/es.
+sed -E 's/\.(pt|en|es)\.md$//' "${TMPDIR}/files.txt" | sort -u > "${TMPDIR}/bases.txt"
 while IFS= read -r base; do
   [ -z "$base" ] && continue
   base_name="$(basename "$base")"
-  check_name "arquivo" "$base_name" "${base}.pt.md"
-  pt="${base}.pt.md"
-  en="${base}.en.md"
-  [ -f "$pt" ] && [ ! -f "$en" ] && echo "  ⚠️  post sem versão .en.md: ${base}.pt.md"
-  [ -f "$en" ] && [ ! -f "$pt" ] && echo "  ⚠️  post sem versão .pt.md: ${base}.en.md"
+  first="$(for lang in pt en es; do f="${base}.${lang}.md"; [ -f "$f" ] && { echo "$f"; break; }; done)"
+  check_name "arquivo" "$base_name" "${first:-${base}.md}"
+  missing=""
+  for lang in pt en es; do
+    [ -f "${base}.${lang}.md" ] || missing="${missing} .${lang}.md"
+  done
+  if [ -n "$missing" ]; then
+    echo "  ⚠️  post sem versão(ões):${missing} — ${base}"
+  fi
 done < "${TMPDIR}/bases.txt"
 
 # Valida translationKey (mesmo padrão de caracteres).

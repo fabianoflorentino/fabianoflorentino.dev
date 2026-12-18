@@ -6,9 +6,6 @@ translationKey: sre_chapter_06_monitoring_distributed_systems
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-06.png
-translation:
-  url: /en/posts/sre-chapter-06-monitoring-distributed-systems/
-  text: English version
 ---
 
 Este é o sexto post da série sobre o livro [_Site Reliability Engineering: How Google Runs Production Systems_](https://sre.google/sre-book/table-of-contents/). Depois de falar de toil, o livro entra no capítulo que transforma sinal em decisão. O [capítulo 6](https://sre.google/sre-book/monitoring-distributed-systems/) começa com uma pergunta simples e desconfortável: **o que merece acordar uma pessoa às três da manhã?**

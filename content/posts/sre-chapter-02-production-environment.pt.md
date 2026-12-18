@@ -6,9 +6,6 @@ translationKey: sre_chapter_02_production_environment
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-02.png
-translation:
-  url: /en/posts/sre-chapter-02-production-environment/
-  text: English version
 ---
 
 Este é o segundo post da série sobre o livro [_Site Reliability Engineering: How Google Runs Production Systems_](https://sre.google/sre-book/table-of-contents/). Depois de definir o que é SRE no capítulo 1, agora o livro desce um nível e descreve o palco onde tudo acontece: **o ambiente de produção**.

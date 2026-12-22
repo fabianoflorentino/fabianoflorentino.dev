@@ -1,4 +1,4 @@
-FROM alpine:3.24.1 AS hugo
+FROM alpine:3.25 AS hugo
 
 ARG HUGO_VERSION=0.173.0 \
   HUGO_URL=https://github.com/gohugoio/hugo \

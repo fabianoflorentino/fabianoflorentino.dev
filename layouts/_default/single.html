@@ -1,5 +1,5 @@
 {{ define "head" }}
-<meta name="description" content="{{ .Params.description }}">
+<meta name="description" content="{{ .Description }}">
 <link rel="stylesheet" href="{{.Site.Params.staticPath}}/css/single.css">
 
 <!-- fontawesome -->
@@ -167,10 +167,10 @@
           </div>
           {{- end -}}
 
-          {{/* Reactions (👍) - Cloudflare Pages Function + KV, chave = translationKey */}}
+          {{/* Reactions (👍) - Cloudflare Pages Function + KV, chave = .Path */}}
           {{- if .Site.Params.reactions.enabled | default false -}}
           <hr class="my-5">
-          <div class="reactions text-center mb-4" data-reaction-key="{{ .TranslationKey }}">
+          <div class="reactions text-center mb-4" data-reaction-key="{{ .Path }}">
             <button class="reaction-btn btn btn-outline-primary" data-emoji="👍" type="button">
               <span class="reaction-emoji" aria-hidden="true">👍</span>
               <span class="reaction-count">0</span>
@@ -218,7 +218,7 @@
             <div class="social-content">
               <ul class="list-inline">
                 <li class="list-inline-item text-center">
-                  <a target="_blank" href="https://www.linkedin.com/feed/?shareActive=true&text={{ .Params.description }} {{ .Site.Params.hostName }}{{ .Permalink | absURL }}">
+                  <a target="_blank" href="https://www.linkedin.com/feed/?shareActive=true&text={{ .Description }} {{ .Site.Params.hostName }}{{ .Permalink | absURL }}">
                     <i class="fab fa-linkedin"></i>
                   </a>
                 </li>

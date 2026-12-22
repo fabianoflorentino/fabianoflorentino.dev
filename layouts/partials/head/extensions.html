@@ -7,12 +7,10 @@
 {{- end }}
 <link rel="canonical" href="{{ .Permalink }}">
 {{- if .IsTranslated }}
-{{- $defaultLang := (index site.Languages 0).Lang }}
 {{- $xdefault := . }}
-{{- range .Translations }}
-<link rel="alternate" hreflang="{{ .Language.LanguageCode }}" href="{{ .Permalink }}">{{- if eq .Lang $defaultLang }}{{ $xdefault = . }}{{ end }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">{{- if .Language.IsDefault }}{{ $xdefault = . }}{{ end }}
 {{- end }}
-<link rel="alternate" hreflang="{{ .Language.LanguageCode }}" href="{{ .Permalink }}">
 <link rel="alternate" hreflang="x-default" href="{{ $xdefault.Permalink }}">
 {{- end }}
 {{- if .Site.Params.about.skills.enable }}

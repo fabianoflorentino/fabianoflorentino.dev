@@ -1,14 +1,14 @@
 // Cloudflare Pages Function: reações (👍) por post.
 //
 // Rotas (mesmo domínio, sem CORS necessário):
-//   GET  /reactions?key=<translationKey> -> { "<emoji>": count, ... }
-//   POST /reactions  body: { "key": <translationKey>, "emoji": "👍" }
+//   GET  /reactions?key=<path> -> { "<emoji>": count, ... }
+//   POST /reactions  body: { "key": <path>, "emoji": "👍" }
 //          -> { "<emoji>": novo_count, ... }
 //
 // Persistência: Cloudflare KV (binding `REACTIONS_KV`).
-//   Chave: "reaction:<translationKey>"  ->  JSON { "<emoji>": count }
-//   Usa translationKey para que as versões PT/EN do mesmo post
-//   compartilhem a mesma contagem.
+//   Chave: "reaction:<path>"  ->  JSON { "<emoji>": count }
+//   Usa o .Path lógico do post (mesmo para PT/EN/ES) para que as
+//   traduções compartilhem a mesma contagem.
 //
 // Limitação conhecida: KV não oferece incremento atômico. O padrão
 // read-modify-write abaixo pode perder contagens sob concorrência real
@@ -20,8 +20,8 @@
 //      nome da variável: `REACTIONS_KV`.
 
 const ALLOWED_EMOJIS = new Set(["👍"]);
-// Mesmo padrão de slug dos posts (check-slugs.sh): [a-z0-9._-].
-const KEY_RE = /^[a-z0-9._-]{1,200}$/;
+// Caminho lógico do post (ex.: /posts/meu-post); segmentos [a-z0-9][a-z0-9._-]*.
+const KEY_RE = /^\/?[a-z0-9][a-z0-9._-]*(\/[a-z0-9][a-z0-9._-]*)*$/;
 
 interface Env {
   REACTIONS_KV: KVNamespace;

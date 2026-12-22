@@ -4,7 +4,7 @@
   {{- with resources.Get (strings.TrimPrefix "/" $image) }}{{ $image = (.Resize "1200x").RelPermalink }}{{ end -}}
   {{- $index = $index | append (dict
     "title" .Title
-    "description" (.Params.description | default "")
+    "description" (.Description | default "")
     "plain" (.Plain | default "")
     "date" (.Date.Format "2006-01-02")
     "permalink" .Permalink

@@ -2,7 +2,6 @@
 date: '2026-12-04T00:00:00Z'
 draft: false
 title: 'Site Reliability Engineering: Simplicidad'
-translationKey: sre_chapter_09_simplicity
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-09.png

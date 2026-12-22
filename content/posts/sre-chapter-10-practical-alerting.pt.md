@@ -2,7 +2,6 @@
 date: '2026-12-08T00:00:00Z'
 draft: false
 title: 'Site Reliability Engineering: Alertas práticos'
-translationKey: sre_chapter_10_practical_alerting
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-10.png

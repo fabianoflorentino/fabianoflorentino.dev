@@ -135,9 +135,6 @@ new-post-pt: ## Cria um novo post em PT (uso: make new-post-pt TITLE="..." [KEY=
 	file="content/posts/$${key}.pt.md"; \
 	echo -e "$(BLUE)📝 Criando novo post (pt): $${key}...$(NC)"; \
 	docker exec $(CONTAINER_NAME) hugo new "posts/$${key}.pt.md"; \
-	if [ -f "$$file" ] && ! grep -q '^translationKey:' "$$file"; then \
-		sed -i "/^title:/a translationKey: $${key}" "$$file"; \
-	fi; \
 	echo -e "$(GREEN)✓ Post criado: $$file$(NC)"
 
 new-post-en: ## Cria um novo post em EN (uso: make new-post-en TITLE="..." [KEY="..."])
@@ -153,9 +150,6 @@ new-post-en: ## Cria um novo post em EN (uso: make new-post-en TITLE="..." [KEY=
 	file="content/posts/$${key}.en.md"; \
 	echo -e "$(BLUE)📝 Criando novo post (en): $${key}...$(NC)"; \
 	docker exec $(CONTAINER_NAME) hugo new "posts/$${key}.en.md"; \
-	if [ -f "$$file" ] && ! grep -q '^translationKey:' "$$file"; then \
-		sed -i "/^title:/a translationKey: $${key}" "$$file"; \
-	fi; \
 	echo -e "$(GREEN)✓ Post criado: $$file$(NC)"
 
 new-post-es: ## Cria um novo post em ES (uso: make new-post-es TITLE="..." [KEY="..."])
@@ -171,9 +165,6 @@ new-post-es: ## Cria um novo post em ES (uso: make new-post-es TITLE="..." [KEY=
 	file="content/posts/$${key}.es.md"; \
 	echo -e "$(BLUE)📝 Criando novo post (es): $${key}...$(NC)"; \
 	docker exec $(CONTAINER_NAME) hugo new "posts/$${key}.es.md"; \
-	if [ -f "$$file" ] && ! grep -q '^translationKey:' "$$file"; then \
-		sed -i "/^title:/a translationKey: $${key}" "$$file"; \
-	fi; \
 	echo -e "$(GREEN)✓ Post criado: $$file$(NC)"
 
 rename-post: ## Renomeia um post preservando a URL antiga (uso: make rename-post KEY=antigo NOVO=novo)
@@ -252,7 +243,7 @@ check-links: ## Verifica links internos/externos no site buildado
 	fi
 	@sh scripts/check-links.sh
 
-check-frontmatter: ## Verifica translationKey nos pares .pt.md/.en.md
+check-frontmatter: ## Verifica paridade de frontmatter entre idiomas
 	@echo -e "$(BLUE)📄 Verificando frontmatter dos posts...$(NC)"
 	@sh scripts/check-frontmatter.sh
 

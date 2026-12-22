@@ -2,7 +2,6 @@
 date: '2026-11-24T00:00:00Z'
 draft: false
 title: 'Site Reliability Engineering: Monitoring Distributed Systems'
-translationKey: sre_chapter_06_monitoring_distributed_systems
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-06.png

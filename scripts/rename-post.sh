@@ -10,7 +10,7 @@
 # Comportamento:
 # - Renomeia <KEY>.pt.md, <KEY>.en.md e <KEY>.es.md para <NOVO>.pt.md/.en.md/.es.md (os que existirem).
 # - Adiciona `aliases: [/posts/KEY/]` no frontmatter (Hugo redireciona a URL antiga).
-# - Atualiza translationKey para NOVO quando era igual a KEY (mantém pares pt/en/es).
+# - As traduções seguem vinculadas pelo novo slug compartilhado (mesma base).
 #
 # Exit code: 0 se ok, 1 se houver erro (KEY inválida, arquivo ausente, colisão).
 
@@ -47,16 +47,6 @@ if [ ! -d "${POSTS_DIR}" ]; then
   exit 1
 fi
 
-# get_key <arquivo> -> valor de translationKey no frontmatter (ou vazio).
-get_key() {
-  file="$1"
-  sed -n '1,/^---$/p' "$file" \
-    | sed -n '2,/^---$/p' \
-    | grep '^translationKey:' \
-    | head -n 1 \
-    | sed -E "s/^translationKey:[[:space:]]*//; s/^['\"]//; s/['\"]$//"
-}
-
 # Primeiro passe: valida existência e colisões (nada é alterado ainda).
 FOUND=0
 for lang in pt en es; do
@@ -92,12 +82,7 @@ aliases:\\
   - /posts/${KEY}/" "$old"
   fi
 
-  # 2) translationKey: alinha com o novo slug quando era o antigo.
-  if [ "$(get_key "$old")" = "$KEY" ]; then
-    sed -i "s/^translationKey:.*/translationKey: ${NEW}/" "$old"
-  fi
-
-  # 3) Renomeia o arquivo.
+  # 2) Renomeia o arquivo.
   mv "$old" "$new"
   echo "  ✓ ${KEY}.${lang}.md -> ${NEW}.${lang}.md (alias /posts/${KEY}/)"
 done

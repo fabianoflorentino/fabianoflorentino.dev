@@ -2,7 +2,6 @@
 date: '2026-02-26T15:33:49Z'
 draft: false
 title: 'Principio de Inversión de Dependencias'
-translationKey: dependency_inversion_principle
 tags: [post, go, architecture, solid, dip]
 series: SOLID
 image: /images/DIP.png

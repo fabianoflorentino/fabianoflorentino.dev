@@ -2,7 +2,6 @@
 date: '2026-09-17T00:00:00Z'
 draft: false
 title: 'Blast Radius: cómo una metáfora militar se convirtió en un principio de diseño en sistemas distribuidos'
-translationKey: blast_radius
 tags: [post, distributed-systems, architecture, system-design, reliability, cloud]
 mermaid: true
 image: /images/blast-radius.png

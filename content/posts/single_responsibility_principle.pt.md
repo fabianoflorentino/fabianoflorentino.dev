@@ -2,7 +2,6 @@
 date: '2026-02-03T16:04:33Z'
 draft: false
 title: 'Single Responsibility Principle (SRP)'
-translationKey: single_responsibility_principle
 tags: [post, go, arquitetura, solid, srp]
 series: SOLID
 image: /images/SRP.png

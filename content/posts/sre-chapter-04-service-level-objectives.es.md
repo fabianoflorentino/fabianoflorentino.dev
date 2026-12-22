@@ -2,7 +2,6 @@
 date: '2026-11-21T00:00:00Z'
 draft: false
 title: 'Site Reliability Engineering: Objetivos de nivel de servicio'
-translationKey: sre_chapter_04_service_level_objectives
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-04.png

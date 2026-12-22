@@ -2,7 +2,6 @@
 date: '2026-11-19T00:00:00Z'
 draft: false
 title: 'Site Reliability Engineering: El entorno de producción'
-translationKey: sre_chapter_02_production_environment
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-02.png

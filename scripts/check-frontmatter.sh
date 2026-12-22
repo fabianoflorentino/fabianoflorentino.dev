@@ -1,17 +1,18 @@
 #!/usr/bin/env sh
 #
-# check-frontmatter.sh - Valida translationKey em posts traduzidos.
+# check-frontmatter.sh - Valida paridade de frontmatter em posts traduzidos.
 #
 # Uso: sh scripts/check-frontmatter.sh [content_dir]
 #   content_dir: diretório de conteúdo (default: content)
 #
 # Regras:
-# - Par (mesma base em dois ou mais idiomas): TODOS devem ter translationKey
-#   com o MESMO valor (senão o Hugo não emparelha as traduções).
-# - Post sem par (apenas um idioma): aviso se translationKey ausente
-#   (recomendado para permitir tradução futura).
+# - Par (mesma base em dois ou mais idiomas): os campos `series`, `date`,
+#   `image` e `draft` devem ter o MESMO valor em todos os idiomas, para que o
+#   post publique e seja apresentado de forma consistente.
+# - As traduções são vinculadas automaticamente pelo slug compartilhado
+#   (mesma base .pt.md/.en.md/.es.md); não há `translationKey` para validar.
 #
-# Exit code: 0 se tudo OK, 1 se houver erro (par sem translationKey ou divergente).
+# Exit code: 0 se tudo OK, 1 se houver erro (campo divergente).
 
 set -u
 
@@ -22,17 +23,17 @@ if [ ! -d "${CONTENT_DIR}" ]; then
 fi
 
 ERRORS=0
-WARNINGS=0
+FIELDS="series date image draft"
 
-# get_key <arquivo> -> valor de translationKey no frontmatter (ou vazio).
+# get_field <arquivo> <campo> -> valor do campo no frontmatter (ou vazio).
 # Lê apenas o bloco YAML delimitado por --- no início do arquivo.
-get_key() {
+get_field() {
   file="$1"
-  sed -n '1,/^---$/p' "$file" \
-    | sed -n '2,/^---$/p' \
-    | grep '^translationKey:' \
+  field="$2"
+  sed -n '2,/^---$/p' "$file" \
+    | grep "^${field}:" \
     | head -n 1 \
-    | sed -E "s/^translationKey:[[:space:]]*//; s/^['\"]//; s/['\"]$//"
+    | sed -E "s/^${field}:[[:space:]]*//; s/^['\"]//; s/['\"]$//"
 }
 
 BASES="$(find "${CONTENT_DIR}" \( -name '*.pt.md' -o -name '*.en.md' -o -name '*.es.md' \) -type f 2>/dev/null | sed -E 's/\.(pt|en|es)\.md$//' | sort -u)"
@@ -53,44 +54,30 @@ for base in $BASES; do
       count=$((count + 1))
     fi
   done
+  [ "$count" -lt 2 ] && continue
 
-  if [ "$count" -ge 2 ]; then
-    keys=""
+  for field in $FIELDS; do
+    ref=""
     mismatch=0
-    empty=0
     for f in $files; do
-      key="$(get_key "$f")"
-      if [ -z "$key" ]; then
-        empty=1
-      fi
-      if [ -n "$keys" ] && [ "$keys" != "$key" ]; then
+      val="$(get_field "$f" "$field")"
+      if [ -n "$ref" ] && [ "$ref" != "$val" ]; then
         mismatch=1
       fi
-      keys="$key"
+      ref="$val"
     done
-
-    if [ "$empty" -eq 1 ]; then
-      echo "  ❌ ${rel}: par sem translationKey em algum idioma"
-      ERRORS=$((ERRORS + 1))
-    elif [ "$mismatch" -eq 1 ]; then
-      echo "  ❌ ${rel}: translationKey divergente entre os idiomas"
+    if [ "$mismatch" -eq 1 ]; then
+      echo "  ❌ ${rel}: campo '${field}' divergente entre os idiomas"
       ERRORS=$((ERRORS + 1))
     fi
-  else
-    file="$(echo "$files" | tr ' ' '\n' | sed '/^$/d' | head -n 1)"
-    key="$(get_key "$file")"
-    if [ -z "$key" ]; then
-      echo "  ⚠️  ${rel}: apenas um idioma e sem translationKey"
-      WARNINGS=$((WARNINGS + 1))
-    fi
-  fi
+  done
 done
 
 echo ""
-echo "📄 Resumo: $(printf '%s\n' "$BASES" | wc -l | tr -d ' ') base(s), ${ERRORS} erro(s), ${WARNINGS} aviso(s)"
+echo "📄 Resumo: $(printf '%s\n' "$BASES" | wc -l | tr -d ' ') base(s), ${ERRORS} erro(s)"
 
 if [ "${ERRORS}" -gt 0 ]; then
-  echo "❌ Frontmatter com problemas: adicione/alinhe translationKey nos pares." >&2
+  echo "❌ Frontmatter com divergências entre idiomas." >&2
   exit 1
 fi
 

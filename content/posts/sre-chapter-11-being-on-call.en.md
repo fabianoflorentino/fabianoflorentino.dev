@@ -2,7 +2,6 @@
 date: '2026-12-13T00:00:00Z'
 draft: false
 title: 'Site Reliability Engineering: Being On-Call'
-translationKey: sre_chapter_11_being_on_call
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-11.png

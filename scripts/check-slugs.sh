@@ -1,13 +1,13 @@
 #!/usr/bin/env sh
 #
-# check-slugs.sh - Valida nomes de arquivo e translationKey dos posts.
+# check-slugs.sh - Valida nomes de arquivo dos posts.
 #
 # Uso: sh scripts/check-slugs.sh [content_dir]
 #   content_dir: diretório de conteúdo (default: content)
 #
 # Regras:
-# - Erro: base do filename ou translationKey com caracteres fora de
-#   [a-z0-9._-] (acentos, espaços, maiúsculas ou símbolos quebram URLs).
+# - Erro: base do filename com caracteres fora de [a-z0-9._-]
+#   (acentos, espaços, maiúsculas ou símbolos quebram URLs).
 # - Aviso: post sem a versão em algum idioma (.pt.md/.en.md/.es.md).
 #
 # Obs.: underscores são aceitos (posts legados os usam; renomear quebraria
@@ -25,16 +25,6 @@ fi
 
 ERRORS=0
 WARNINGS=0
-
-# get_key <arquivo> -> valor de translationKey no frontmatter (ou vazio).
-get_key() {
-  file="$1"
-  sed -n '1,/^---$/p' "$file" \
-    | sed -n '2,/^---$/p' \
-    | grep '^translationKey:' \
-    | head -n 1 \
-    | sed -E "s/^translationKey:[[:space:]]*//; s/^['\"]//; s/['\"]$//"
-}
 
 check_name() {
   # $1 = tipo (arquivo/chave), $2 = nome base, $3 = caminho do arquivo
@@ -72,22 +62,15 @@ while IFS= read -r base; do
   done
   if [ -n "$missing" ]; then
     echo "  ⚠️  post sem versão(ões):${missing} — ${base}"
+    WARNINGS=$((WARNINGS + 1))
   fi
 done < "${TMPDIR}/bases.txt"
-
-# Valida translationKey (mesmo padrão de caracteres).
-while IFS= read -r f; do
-  [ -z "$f" ] && continue
-  key="$(get_key "$f")"
-  [ -z "$key" ] && continue
-  check_name "translationKey" "$key" "$f"
-done < "${TMPDIR}/files.txt"
 
 echo ""
 echo "🔤 Resumo: $(wc -l < "${TMPDIR}/bases.txt" | tr -d ' ') base(s), ${ERRORS} erro(s), ${WARNINGS} aviso(s)"
 
 if [ "${ERRORS}" -gt 0 ]; then
-  echo "❌ Slugs inválidos encontrados: corrija os nomes de arquivo/keys." >&2
+  echo "❌ Slugs inválidos encontrados: corrija os nomes de arquivo." >&2
   exit 1
 fi
 

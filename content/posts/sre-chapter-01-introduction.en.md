@@ -2,7 +2,6 @@
 date: '2026-11-18T00:00:00Z'
 draft: false
 title: 'Site Reliability Engineering: Introduction'
-translationKey: sre_chapter_01_introduction
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-01.png

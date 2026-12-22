@@ -2,7 +2,6 @@
 date: '2026-11-20T00:00:00Z'
 draft: false
 title: 'Site Reliability Engineering: Abraçando o Risco'
-translationKey: sre_chapter_03_embracing_risk
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-03.png

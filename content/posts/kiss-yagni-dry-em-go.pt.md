@@ -2,7 +2,6 @@
 date: '2026-03-02T21:13:45Z'
 draft: false
 title: 'KISS, YAGNI e DRY em Go: quando simplificar, quando adiar e quando abstrair'
-translationKey: kiss-yagni-dry-em-go
 tags: [post, go, arquitetura, design, principios, kiss, yagni, dry]
 image: /images/kiss-yagni-dry-go.png
 ---

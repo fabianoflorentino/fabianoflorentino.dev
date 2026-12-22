@@ -2,7 +2,6 @@
 date: '2026-02-10T23:29:58Z'
 draft: false
 title: 'Principio de Sustitución de Liskov'
-translationKey: liskov_substitution_principle
 tags: [post, go, architecture, solid, lsp]
 series: SOLID
 image: /images/LSP.png

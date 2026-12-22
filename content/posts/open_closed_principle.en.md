@@ -2,7 +2,6 @@
 date: '2026-02-05T02:31:46Z'
 draft: false
 title: 'Open/Closed Principle'
-translationKey: open_closed_principle
 tags: [post, go, architecture, solid, ocp]
 series: SOLID
 image: /images/OCP.png

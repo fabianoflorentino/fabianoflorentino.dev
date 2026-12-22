@@ -2,7 +2,6 @@
 date: '2026-11-23T00:00:00Z'
 draft: false
 title: 'Site Reliability Engineering: Eliminating Toil'
-translationKey: sre_chapter_05_eliminating_toil
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-05.png

@@ -2,7 +2,6 @@
 date: '2026-02-19T17:52:53Z'
 draft: false
 title: 'Principio de Segregación de Interfaces'
-translationKey: interface_segregation_principle
 tags: [post, go, architecture, solid, isp]
 series: SOLID
 image: /images/ISP.png

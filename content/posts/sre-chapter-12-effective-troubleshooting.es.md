@@ -2,7 +2,6 @@
 date: '2026-12-16T00:00:00Z'
 draft: false
 title: 'Site Reliability Engineering: Troubleshooting eficaz'
-translationKey: sre_chapter_12_effective_troubleshooting
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-12.png

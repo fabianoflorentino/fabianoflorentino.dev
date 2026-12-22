@@ -2,7 +2,6 @@
 date: '2026-04-09T20:58:30Z'
 draft: false
 title: 'Arquitectura Hexagonal en la práctica (con Go, sin buzzwords)'
-translationKey: arquitetura-hexagonal
 tags: [post, go, architecture, hexagonal]
 mermaid: true
 image: /images/arquitetura-hexagonal.png

@@ -2,7 +2,6 @@
 date: '2026-11-30T00:00:00Z'
 draft: false
 title: 'Site Reliability Engineering: Ingeniería de release en Google'
-translationKey: sre_chapter_08_release_engineering
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-08.png

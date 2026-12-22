@@ -16,17 +16,21 @@ This project uses language suffixes in filenames:
 
 - `content/posts/<key>.pt.md`
 - `content/posts/<key>.en.md`
+- `content/posts/<key>.es.md`
 
 Helpers:
 
 - `make new-post-pt TITLE="Meu Título"`
 - `make new-post-en TITLE="My Title"`
+- `make new-post-es TITLE="Mi Título"`
 
-By default, `translationKey` is set to the generated `<key>`.
-If you want both languages to share the same key even with different titles, pass it explicitly:
+Hugo links translations automatically by the shared slug (`<key>`): use the same
+`<key>` across all languages so they're treated as the same post. Pass it
+explicitly when titles differ:
 
 - `make new-post-pt TITLE="..." KEY="minha-chave"`
 - `make new-post-en TITLE="..." KEY="minha-chave"`
+- `make new-post-es TITLE="..." KEY="mi-clave"`
 
 The dev server runs on <http://localhost:1313>.
 

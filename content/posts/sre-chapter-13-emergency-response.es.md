@@ -2,7 +2,6 @@
 date: '2026-12-21T00:00:00Z'
 draft: false
 title: 'Site Reliability Engineering: Respuesta a emergencias'
-translationKey: sre_chapter_13_emergency_response
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-13.png

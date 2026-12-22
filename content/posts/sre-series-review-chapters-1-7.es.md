@@ -2,7 +2,6 @@
 date: '2026-11-26T00:00:00Z'
 draft: false
 title: "Site Reliability Engineering: lo que hemos cubierto hasta ahora"
-translationKey: sre_series_review_chapters_1_7
 tags: [post, sre, google-sre]
 series: SRE
 image: /images/sre-review.png

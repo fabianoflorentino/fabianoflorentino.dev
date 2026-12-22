@@ -2,7 +2,6 @@
 date: '2026-03-19T00:00:00Z'
 draft: false
 title: '¿Conoces strace?'
-translationKey: stracectl_introducao
 tags: [strace, linux, operating system]
 image: /images/strace-banner.png
 ---

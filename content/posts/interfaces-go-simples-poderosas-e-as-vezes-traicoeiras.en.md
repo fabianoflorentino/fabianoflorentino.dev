@@ -3,7 +3,6 @@ date: '2026-04-15T01:13:45Z'
 draft: false
 title: 'Interfaces in Go: simple, powerful and sometimes treacherous'
 description: 'A quick, didactic introduction to interfaces in Go: what they are, when to use them and how to avoid common pitfalls.'
-translationKey: interfaces-go-simples-poderosas-e-as-vezes-traicoeiras
 tags: [post, go, architecture, backend, best-practices]
 image: /images/go-interface.png
 ---

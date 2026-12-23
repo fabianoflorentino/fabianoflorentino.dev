@@ -1,0 +1,97 @@
+{{- $isPt := eq .Site.Language.Lang "pt" -}}
+{{- $pdf := cond $isPt "/files/resume-fabiano-florentino-pt.pdf" "/files/resume-fabiano-florentino-en.pdf" -}}
+{{- $github := strings.TrimPrefix "https://" (.Site.Params.footer.socialNetworks.github) -}}
+{{- $linkedin := strings.TrimPrefix "https://www." (.Site.Params.footer.socialNetworks.linkedin) -}}
+{{- $linkedin = strings.TrimPrefix "https://" $linkedin -}}
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <title>{{ .Title }} | {{ .Site.Title }}</title>
+  <link rel="stylesheet" href="{{ "css/resume.css" | relURL }}">
+</head>
+<body class="resume">
+  <div class="resume-actions no-print">
+    <a class="resume-btn" href="{{ $pdf }}" download>{{ if $isPt }}Baixar PDF{{ else }}Download PDF{{ end }}</a>
+    <button class="resume-btn resume-btn-secondary" onclick="window.print()">{{ if $isPt }}Imprimir{{ else }}Print{{ end }}</button>
+    {{ with .Translations }}
+      {{ range . }}
+        <a class="resume-btn resume-btn-ghost" href="{{ .RelPermalink }}">{{ if eq .Lang "en" }}English{{ else }}Português{{ end }}</a>
+      {{ end }}
+    {{ end }}
+    <a class="resume-btn resume-btn-ghost" href="{{ .Site.BaseURL | relURL }}">{{ if $isPt }}← Voltar ao site{{ else }}← Back to site{{ end }}</a>
+  </div>
+
+  <main class="resume-sheet">
+    <header class="resume-header">
+      <h1 class="resume-name">{{ .Site.Title }}</h1>
+      <p class="resume-headline">{{ .Params.headline }}</p>
+      <ul class="resume-contact">
+        <li>{{ .Params.location }}</li>
+        <li><a href="mailto:{{ .Params.email }}">{{ .Params.email }}</a></li>
+        <li><a href="https://{{ $github }}">{{ $github }}</a></li>
+        <li><a href="https://{{ $linkedin }}">{{ $linkedin }}</a></li>
+      </ul>
+    </header>
+
+    <section class="resume-section">
+      <h2>{{ if $isPt }}Resumo{{ else }}Summary{{ end }}</h2>
+      <div class="resume-summary">{{ .Site.Params.about.content | markdownify }}</div>
+    </section>
+
+    <section class="resume-section">
+      <h2>{{ if $isPt }}Competências{{ else }}Skills{{ end }}</h2>
+      <div class="resume-skills">
+        {{ range .Site.Params.about.skills.items }}
+        <div class="resume-skill">
+          <strong class="resume-skill-title">{{ .title }}</strong>
+          <span class="resume-skill-items">{{ delimit .items ", " }}</span>
+        </div>
+        {{ end }}
+      </div>
+    </section>
+
+    <section class="resume-section">
+      <h2>{{ if $isPt }}Experiência Profissional{{ else }}Professional Experience{{ end }}</h2>
+      {{ range .Site.Params.experience.items }}
+        {{ $company := .company }}
+        {{ $companyUrl := .companyUrl }}
+        {{ range .jobs }}
+        <div class="resume-job">
+          <div class="resume-job-head">
+            <h3>{{ .name }}</h3>
+            <span class="resume-date">{{ .date }}</span>
+          </div>
+          <p class="resume-company"><a href="{{ $companyUrl }}">{{ $company }}</a></p>
+          <div class="resume-job-content">{{ .content | markdownify }}</div>
+        </div>
+        {{ end }}
+      {{ end }}
+    </section>
+
+    <section class="resume-section">
+      <h2>{{ if $isPt }}Formação Acadêmica{{ else }}Education{{ end }}</h2>
+      {{ range .Site.Params.education.items }}
+      <div class="resume-edu">
+        <div class="resume-edu-head">
+          <h3>{{ .title }}</h3>
+          <span class="resume-date">{{ .date }}</span>
+        </div>
+        <p class="resume-company">{{ .school.name }}</p>
+      </div>
+      {{ end }}
+    </section>
+
+    <section class="resume-section">
+      <h2>{{ if $isPt }}Certificações{{ else }}Certifications{{ end }}</h2>
+      <ul class="resume-certs">
+        {{ range .Site.Params.achievements.items }}
+        <li><a href="{{ .url }}">{{ .title }}</a>{{ with .content }} — {{ . | markdownify | plainify }}{{ end }}</li>
+        {{ end }}
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

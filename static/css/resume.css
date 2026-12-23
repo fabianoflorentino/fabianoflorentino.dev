@@ -1,0 +1,281 @@
+:root {
+  --resume-ink: #0f172a;
+  --resume-muted: #475569;
+  --resume-accent: #0b8f7d;
+  --resume-border: #e2e8f0;
+  --resume-bg: #f1f5f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body.resume {
+  margin: 0;
+  padding: 0;
+  background: var(--resume-bg);
+  color: var(--resume-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 16px 20px 0;
+}
+
+.resume-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--resume-accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.resume-btn:hover {
+  filter: brightness(1.08);
+}
+
+.resume-btn-secondary {
+  background: #fff;
+  color: var(--resume-ink);
+  border-color: var(--resume-border);
+}
+
+.resume-btn-ghost {
+  background: transparent;
+  color: var(--resume-muted);
+}
+
+.resume-sheet {
+  max-width: 840px;
+  margin: 16px auto 64px;
+  background: #fff;
+  border: 1px solid var(--resume-border);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  padding: 48px 52px;
+}
+
+.resume-header {
+  border-bottom: 2px solid var(--resume-accent);
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+}
+
+.resume-name {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+}
+
+.resume-headline {
+  margin: 4px 0 12px;
+  color: var(--resume-accent);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.resume-contact {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+  color: var(--resume-muted);
+  font-size: 13px;
+}
+
+.resume-contact a {
+  color: var(--resume-muted);
+  text-decoration: none;
+}
+
+.resume-contact a:hover {
+  color: var(--resume-accent);
+  text-decoration: underline;
+}
+
+.resume-section {
+  margin-bottom: 28px;
+}
+
+.resume-section h2 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--resume-accent);
+  margin: 0 0 12px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--resume-border);
+}
+
+.resume-summary p {
+  margin: 0 0 10px;
+}
+
+.resume-summary p:last-child {
+  margin-bottom: 0;
+}
+
+.resume-skills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 24px;
+}
+
+.resume-skill {
+  font-size: 13.5px;
+}
+
+.resume-skill-title {
+  display: inline-block;
+  min-width: 150px;
+  color: var(--resume-ink);
+}
+
+.resume-skill-items {
+  color: var(--resume-muted);
+}
+
+.resume-job,
+.resume-edu {
+  margin-bottom: 18px;
+  page-break-inside: avoid;
+}
+
+.resume-job:last-child,
+.resume-edu:last-child {
+  margin-bottom: 0;
+}
+
+.resume-job-head,
+.resume-edu-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.resume-job h3,
+.resume-edu h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.resume-date {
+  color: var(--resume-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.resume-company {
+  margin: 2px 0 6px;
+  color: var(--resume-muted);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.resume-company a {
+  color: var(--resume-muted);
+  text-decoration: none;
+}
+
+.resume-job-content p {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.resume-job-content ul {
+  margin: 4px 0 6px;
+  padding-left: 20px;
+}
+
+.resume-job-content li {
+  margin-bottom: 3px;
+  font-size: 14px;
+}
+
+.resume-certs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.resume-certs li {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.resume-certs a {
+  color: var(--resume-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.resume-certs a:hover {
+  color: var(--resume-accent);
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .resume-sheet {
+    padding: 28px 20px;
+  }
+
+  .resume-skills {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body.resume {
+    background: #fff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .resume-sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .resume-job,
+  .resume-edu,
+  .resume-section {
+    page-break-inside: avoid;
+  }
+
+  .resume-contact a,
+  .resume-company a,
+  .resume-certs a {
+    color: var(--resume-muted);
+  }
+}

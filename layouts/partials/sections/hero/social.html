@@ -1,4 +1,12 @@
 <span>
+    {{- $resumeURL := cond (eq .Site.Language.Lang "pt") "/resume/" (cond (eq .Site.Language.Lang "es") "/es/resume/" "/en/resume/") -}}
+    {{- $resumeLabel := cond (eq .Site.Language.Lang "pt") "Currículo" (cond (eq .Site.Language.Lang "es") "Currículum" "Resume") -}}
+    <span class="px-1">
+        <a href="{{ $resumeURL }}" class="btn social-icon" title="{{ $resumeLabel }}" aria-label="{{ $resumeLabel }}">
+            <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+        </a>
+    </span>
+
     {{ range .Site.Params.hero.socialLinks.fontAwesomeIcons }}
     <span class="px-1">
         <a href="{{ .url }}"

@@ -1,5 +1,5 @@
 ---
-date: '2026-12-22T00:00:00Z'
+date: '2026-12-23T00:00:00Z'
 draft: false
 title: 'Site Reliability Engineering: Managing Incidents'
 tags: [post, sre, google-sre]
